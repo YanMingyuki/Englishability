@@ -2136,6 +2136,8 @@ class ExamStatsView(APIView):
                 })
 
             return Response({
+                "open_time": exam.open_time,
+                "close_time": exam.close_time,
                 "total_avg_score": round(total_avg, 2),
                 "participants": all_records.values("student").distinct().count(),
                 "score_distribution": self.get_score_distribution(all_records),
@@ -2201,6 +2203,8 @@ class ExamStatsView(APIView):
 
                 result.append({
                     "league_name": league.league_name,
+                    "open_time": exam.open_time,
+                    "close_time": exam.close_time,
                     "league_avg_score": round(league_avg, 2),
                     "participants": all_records.values("student").distinct().count(),
                     "score_distribution": self.get_score_distribution(all_records),
@@ -2289,6 +2293,8 @@ class ExamStatsView(APIView):
             )["avg_score"] or 0
 
             return Response({
+                "open_time": exam.open_time,
+                "close_time": exam.close_time,
                 "global_avg_score": round(global_avg, 2),
                 "participants": all_records.values("student").distinct().count(),
                 "score_distribution": self.get_score_distribution(all_records),
